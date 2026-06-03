@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr Muhammad Usman — General Medical Practitioner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #0f2a4a;
+      --navy-mid:  #1a3f6f;
+      --teal:      #0d7377;
+      --teal-light:#14a1a6;
+      --cream:     #f7f4ef;
+      --warm-gray: #e8e3db;
+      --text:      #1c2b3a;
+      --muted:     #6b7f92;
+      --white:     #ffffff;
+      --gold:      #c8973a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 4rem;
+      background: rgba(15, 42, 74, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 600;
+      color: var(--white); letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--teal-light); }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(255,255,255,0.7);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal-light); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.06;
+      background: var(--teal-light);
+    }
+    .hero-bg-circle.c1 { width: 600px; height: 600px; top: -200px; right: -100px; }
+    .hero-bg-circle.c2 { width: 300px; height: 300px; bottom: -80px; left: 200px; }
+
+    .hero-text { position: relative; z-index: 2; }
+    .hero-eyebrow {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--teal-light);
+      margin-bottom: 1.2rem;
+      opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 700; line-height: 1.08;
+      color: var(--white); margin-bottom: 1rem;
+      opacity: 0; animation: fadeUp 0.7s 0.4s forwards;
+    }
+    .hero-name em { color: var(--teal-light); font-style: normal; }
+    .hero-title {
+      font-size: 1.05rem; font-weight: 300; color: rgba(255,255,255,0.65);
+      line-height: 1.7; margin-bottom: 2.5rem;
+      opacity: 0; animation: fadeUp 0.7s 0.6s forwards;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.85rem 2rem;
+      background: var(--teal);
+      color: var(--white); text-decoration: none;
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em;
+      border-radius: 2px; transition: background 0.2s, transform 0.2s;
+      opacity: 0; animation: fadeUp 0.7s 0.8s forwards;
+    }
+    .hero-cta:hover { background: var(--teal-light); transform: translateY(-2px); }
+
+    .hero-card {
+      position: relative; z-index: 2;
+      display: flex; justify-content: center;
+      opacity: 0; animation: fadeIn 1s 0.5s forwards;
+    }
+    .hero-card-inner {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px;
+      padding: 2.5rem 2rem;
+      width: 340px;
+      backdrop-filter: blur(6px);
+    }
+    .avatar {
+      width: 88px; height: 88px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--navy-mid));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--white);
+      margin-bottom: 1.4rem;
+      border: 3px solid rgba(255,255,255,0.15);
+    }
+    .card-label {
+      font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--teal-light); font-weight: 600; margin-bottom: 0.3rem;
+    }
+    .card-value {
+      font-size: 0.92rem; color: rgba(255,255,255,0.85);
+      font-weight: 400; margin-bottom: 1.1rem; line-height: 1.4;
+    }
+    .card-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 1rem 0; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 4rem; }
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--teal); font-weight: 600; margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      font-weight: 700; color: var(--navy);
+      line-height: 1.2; margin-bottom: 3.5rem;
+    }
+    .section-title span { color: var(--teal); }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1.6fr; gap: 5rem; align-items: center;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+    }
+    .stat-box {
+      background: var(--cream);
+      border-left: 3px solid var(--teal);
+      padding: 1.2rem 1.4rem;
+      border-radius: 2px;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--navy);
+    }
+    .stat-desc { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; line-height: 1.4; }
+    .about-bio p {
+      font-size: 1.02rem; line-height: 1.8; color: #3a4f63;
+      margin-bottom: 1.2rem;
+    }
+    .about-bio p:last-child { margin-bottom: 0; }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--cream); }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 2px; background: var(--warm-gray);
+    }
+    .timeline-item {
+      position: relative; margin-bottom: 3rem;
+      opacity: 0; transform: translateX(-20px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+    .timeline-item.visible { opacity: 1; transform: none; }
+    .timeline-dot {
+      position: absolute; left: -2.35rem; top: 0.3rem;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--teal); border: 3px solid var(--cream);
+    }
+    .timeline-period {
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--teal); font-weight: 600; margin-bottom: 0.35rem;
+    }
+    .timeline-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 600; color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+    .timeline-org {
+      font-size: 0.88rem; color: var(--muted); font-weight: 500;
+      margin-bottom: 0.7rem;
+    }
+    .timeline-desc {
+      font-size: 0.92rem; line-height: 1.75; color: #4a5f72;
+    }
+    .timeline-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+    .tag {
+      font-size: 0.72rem; padding: 0.25rem 0.75rem;
+      background: var(--white); border: 1px solid var(--warm-gray);
+      color: var(--muted); border-radius: 100px; font-weight: 500;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--white); }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    }
+    .skill-card {
+      background: var(--cream);
+      border-radius: 4px;
+      padding: 2rem 1.8rem;
+      border-top: 3px solid var(--teal);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .skill-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(15,42,74,0.1); }
+    .skill-icon {
+      font-size: 1.6rem; margin-bottom: 1rem;
+    }
+    .skill-cat {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 600; color: var(--navy);
+      margin-bottom: 0.9rem;
+    }
+    .skill-list { list-style: none; }
+    .skill-list li {
+      font-size: 0.88rem; color: #4a5f72; padding: 0.35rem 0;
+      border-bottom: 1px solid var(--warm-gray);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .skill-list li:last-child { border-bottom: none; }
+    .skill-list li::before {
+      content: ''; display: block;
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--teal); flex-shrink: 0;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--navy); }
+    #contact .section-label { color: var(--teal-light); }
+    #contact .section-title { color: var(--white); }
+    #contact .section-title span { color: var(--teal-light); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .contact-info p {
+      font-size: 1rem; color: rgba(255,255,255,0.6); line-height: 1.8; margin-bottom: 2rem;
+    }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .contact-icon {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .contact-text { font-size: 0.9rem; color: rgba(255,255,255,0.75); }
+    .contact-text strong { display: block; color: var(--white); font-size: 0.78rem;
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.1rem; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label {
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45); font-weight: 500;
+    }
+    .form-group input, .form-group textarea {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 2px; padding: 0.75rem 1rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      color: var(--white); outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--teal-light);
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder {
+      color: rgba(255,255,255,0.25);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .btn-submit {
+      align-self: flex-start;
+      padding: 0.85rem 2.2rem;
+      background: var(--teal);
+      color: var(--white); border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+      font-weight: 600; letter-spacing: 0.05em;
+      border-radius: 2px; transition: background 0.2s, transform 0.2s;
+    }
+    .btn-submit:hover { background: var(--teal-light); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0a1e35;
+      padding: 1.8rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    footer p { font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem; color: rgba(255,255,255,0.5);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      #hero { grid-template-columns: 1fr; padding: 7rem 2rem 3rem; gap: 3rem; }
+      .hero-card { justify-content: flex-start; }
+      .hero-card-inner { width: 100%; }
+      section { padding: 4rem 1.5rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+    @media (max-width: 560px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Dr. <span>Usman</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-circle c1"></div>
+    <div class="hero-bg-circle c2"></div>
+
+    <div class="hero-text">
+      <p class="hero-eyebrow">General Medical Practitioner</p>
+      <h1 class="hero-name">Dr Muhammad<br><em>Usman</em></h1>
+      <p class="hero-title">
+        MBBS Graduate · Allama Iqbal Medical College / UHS<br>
+        House Officer · Jinnah Hospital, Lahore
+      </p>
+      <a href="#contact" class="hero-cta">Get in Touch &rarr;</a>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-card-inner">
+        <div class="avatar">MU</div>
+        <p class="card-label">Qualification</p>
+        <p class="card-value">MBBS — Allama Iqbal Medical College / University of Health Sciences</p>
+        <hr class="card-divider" />
+        <p class="card-label">Clinical Training</p>
+        <p class="card-value">House Job · Jinnah Hospital, Lahore</p>
+        <hr class="card-divider" />
+        <p class="card-label">Speciality</p>
+        <p class="card-value">General Medicine &amp; Primary Care</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">Who I Am</p>
+    <h2 class="section-title">About <span>Me</span></h2>
+    <div class="about-grid">
+      <div class="about-stats">
+        <div class="stat-box">
+          <div class="stat-num">MBBS</div>
+          <div class="stat-desc">Degree from AIMC / University of Health Sciences</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">JHL</div>
+          <div class="stat-desc">House Job at Jinnah Hospital Lahore — one of Pakistan's busiest tertiary centres</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">UHS</div>
+          <div class="stat-desc">Affiliated with University of Health Sciences, Punjab</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">GM</div>
+          <div class="stat-desc">Focus on General Medicine &amp; Patient-Centred Primary Care</div>
+        </div>
+      </div>
+      <div class="about-bio">
+        <p>
+          I am Dr Muhammad Usman, a General Medical Practitioner based in Lahore, Pakistan. I graduated from Allama Iqbal Medical College (AIMC), affiliated with the University of Health Sciences (UHS) — one of the most prestigious medical institutions in the country.
+        </p>
+        <p>
+          My clinical foundation was built during my House Job at Jinnah Hospital, Lahore, where I gained hands-on experience managing a wide spectrum of acute and chronic medical conditions in a high-volume, resource-diverse environment. This training sharpened my diagnostic reasoning, clinical decision-making, and patient communication skills.
+        </p>
+        <p>
+          I am committed to evidence-based, compassionate care, and I am passionate about continuous learning and professional development in medicine.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">Career</p>
+    <h2 class="section-title">Work <span>Experience</span></h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-period">2023 – 2024</p>
+        <h3 class="timeline-role">House Officer — Medicine</h3>
+        <p class="timeline-org">Jinnah Hospital, Lahore · Services Institute of Medical Sciences</p>
+        <p class="timeline-desc">
+          Completed house job rotations across internal medicine, surgery, and emergency, managing acutely unwell patients under consultant supervision. Gained proficiency in clinical assessment, procedural skills, drug prescribing, and effective communication within multidisciplinary teams.
+        </p>
+        <div class="timeline-tags">
+          <span class="tag">Internal Medicine</span>
+          <span class="tag">Emergency Care</span>
+          <span class="tag">Surgical Rotation</span>
+          <span class="tag">Paediatrics</span>
+          <span class="tag">Obstetrics</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-period">2018 – 2023</p>
+        <h3 class="timeline-role">MBBS — Medical Student</h3>
+        <p class="timeline-org">Allama Iqbal Medical College (AIMC) · University of Health Sciences, Lahore</p>
+        <p class="timeline-desc">
+          Completed a rigorous five-year medical degree encompassing pre-clinical sciences, clinical clerkships across all major specialities, and community medicine. Trained at affiliated hospitals including Jinnah Hospital and Sir Ganga Ram Hospital, Lahore.
+        </p>
+        <div class="timeline-tags">
+          <span class="tag">Clinical Clerkships</span>
+          <span class="tag">Pathology</span>
+          <span class="tag">Pharmacology</span>
+          <span class="tag">Community Medicine</span>
+          <span class="tag">Research</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">Competencies</p>
+    <h2 class="section-title">Clinical <span>Skills</span></h2>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-icon">🩺</div>
+        <div class="skill-cat">Clinical Assessment</div>
+        <ul class="skill-list">
+          <li>History taking &amp; physical examination</li>
+          <li>Differential diagnosis formulation</li>
+          <li>Acute patient triage</li>
+          <li>ECG interpretation</li>
+          <li>ABCDE systematic approach</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">💊</div>
+        <div class="skill-cat">Medical Management</div>
+        <ul class="skill-list">
+          <li>Drug prescribing &amp; pharmacology</li>
+          <li>IV fluid management</li>
+          <li>Antibiotic stewardship</li>
+          <li>Chronic disease management</li>
+          <li>Evidence-based clinical practice</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🔬</div>
+        <div class="skill-cat">Investigations</div>
+        <ul class="skill-list">
+          <li>Blood test interpretation (FBC, LFTs, U&amp;Es)</li>
+          <li>Arterial blood gas analysis</li>
+          <li>Radiology interpretation (CXR, AXR)</li>
+          <li>Urinalysis &amp; cultures</li>
+          <li>Clinical scoring systems (Alvarado, Wells)</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🏥</div>
+        <div class="skill-cat">Procedural Skills</div>
+        <ul class="skill-list">
+          <li>IV cannulation &amp; venepuncture</li>
+          <li>Nasogastric tube insertion</li>
+          <li>Urinary catheterisation</li>
+          <li>Basic life support (BLS) &amp; ACLS</li>
+          <li>Wound care &amp; suturing</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🤝</div>
+        <div class="skill-cat">Professional Skills</div>
+        <ul class="skill-list">
+          <li>Patient communication &amp; counselling</li>
+          <li>Multidisciplinary team collaboration</li>
+          <li>Medical documentation &amp; record keeping</li>
+          <li>Clinical handover (SBAR)</li>
+          <li>Medical ethics &amp; professionalism</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">📚</div>
+        <div class="skill-cat">Academic &amp; Research</div>
+        <ul class="skill-list">
+          <li>Medical literature review</li>
+          <li>Clinical case presentations</li>
+          <li>Critical appraisal of evidence</li>
+          <li>Teaching &amp; peer education</li>
+          <li>Continuous professional development</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Get in Touch</p>
+    <h2 class="section-title">Contact <span>Me</span></h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>
+          Whether you're a patient, colleague, or institution looking to connect — I'd be glad to hear from you. Fill in the form or reach out directly via the details below.
+        </p>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-text">
+            <strong>Location</strong>
+            Lahore, Punjab, Pakistan
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🎓</div>
+          <div class="contact-text">
+            <strong>Education</strong>
+            AIMC / University of Health Sciences
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🏥</div>
+          <div class="contact-text">
+            <strong>Clinical Training</strong>
+            Jinnah Hospital, Lahore
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Doe" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="How can I help?" />
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Your message here..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Message &rarr;</button>
+        <p id="form-msg" style="font-size:0.82rem;color:var(--teal-light);display:none;margin-top:0.4rem;">
+          ✓ Message sent! I'll be in touch soon.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2024 Dr Muhammad Usman. All rights reserved.</p>
+    <div class="footer-brand">Dr. Usman — General Medical Practitioner</div>
+  </footer>
+
+  <script>
+    // Scroll reveal for timeline items
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 150);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.timeline-item').forEach(el => observer.observe(el));
+
+    // Fake form submit
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('form-msg').style.display = 'block';
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
