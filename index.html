@@ -121,10 +121,15 @@
       width: 88px; height: 88px; border-radius: 50%;
       background: linear-gradient(135deg, var(--teal), var(--navy-mid));
       display: flex; align-items: center; justify-content: center;
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem; font-weight: 700; color: var(--white);
+      overflow: hidden;
       margin-bottom: 1.4rem;
       border: 3px solid rgba(255,255,255,0.15);
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .card-label {
       font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
@@ -380,7 +385,9 @@
 
     <div class="hero-card">
       <div class="hero-card-inner">
-        <div class="avatar">MU</div>
+        <div class="avatar">
+          <img src="C:\Users\musma\OneDrive\Desktop\New Process\pics\final.jpg" alt="Dr Muhammad Usman" />
+        </div>
         <p class="card-label">Qualification</p>
         <p class="card-value">MBBS — Allama Iqbal Medical College / University of Health Sciences</p>
         <hr class="card-divider" />
@@ -438,28 +445,27 @@
 
       <div class="timeline-item">
         <div class="timeline-dot"></div>
-        <p class="timeline-period">2023 – 2024</p>
-        <h3 class="timeline-role">House Officer — Medicine</h3>
-        <p class="timeline-org">Jinnah Hospital, Lahore · Services Institute of Medical Sciences</p>
+        <p class="timeline-period">2025 – 2026</p>
+        <h3 class="timeline-role">House Officer</h3>
+        <p class="timeline-org">Jinnah Hospital, Lahore · Allama Iqbal Medical College</p>
         <p class="timeline-desc">
-          Completed house job rotations across internal medicine, surgery, and emergency, managing acutely unwell patients under consultant supervision. Gained proficiency in clinical assessment, procedural skills, drug prescribing, and effective communication within multidisciplinary teams.
+          Completed house job rotations across internal medicine, general surgery, paediatric surgery and radiology, managing acutely unwell patients under consultant supervision. Gained proficiency in clinical assessment, procedural skills, drug prescribing, and effective communication within multidisciplinary teams.
         </p>
         <div class="timeline-tags">
           <span class="tag">Internal Medicine</span>
-          <span class="tag">Emergency Care</span>
-          <span class="tag">Surgical Rotation</span>
-          <span class="tag">Paediatrics</span>
-          <span class="tag">Obstetrics</span>
+          <span class="tag">General Surgery</span>
+          <span class="tag">Radiology</span>
+          <span class="tag">Paediatric Surgery</span>
         </div>
       </div>
 
       <div class="timeline-item">
         <div class="timeline-dot"></div>
-        <p class="timeline-period">2018 – 2023</p>
+        <p class="timeline-period">2019 – 2025</p>
         <h3 class="timeline-role">MBBS — Medical Student</h3>
         <p class="timeline-org">Allama Iqbal Medical College (AIMC) · University of Health Sciences, Lahore</p>
         <p class="timeline-desc">
-          Completed a rigorous five-year medical degree encompassing pre-clinical sciences, clinical clerkships across all major specialities, and community medicine. Trained at affiliated hospitals including Jinnah Hospital and Sir Ganga Ram Hospital, Lahore.
+          Completed a rigorous five-year medical degree encompassing pre-clinical sciences, clinical clerkships across all major specialities, and community medicine. Trained at affiliated tertiary care Jinnah Hospital, Lahore.
         </p>
         <div class="timeline-tags">
           <span class="tag">Clinical Clerkships</span>
@@ -467,6 +473,7 @@
           <span class="tag">Pharmacology</span>
           <span class="tag">Community Medicine</span>
           <span class="tag">Research</span>
+          <span class="tag">Basic Sciences</span>
         </div>
       </div>
 
@@ -486,7 +493,7 @@
           <li>History taking &amp; physical examination</li>
           <li>Differential diagnosis formulation</li>
           <li>Acute patient triage</li>
-          <li>ECG interpretation</li>
+          <li>Ultrasound expertise</li>
           <li>ABCDE systematic approach</li>
         </ul>
       </div>
@@ -507,11 +514,11 @@
         <div class="skill-icon">🔬</div>
         <div class="skill-cat">Investigations</div>
         <ul class="skill-list">
-          <li>Blood test interpretation (FBC, LFTs, U&amp;Es)</li>
+          <li>Blood test interpretation (CBC, LFTs, RFTs, U&amp;Es)</li>
           <li>Arterial blood gas analysis</li>
-          <li>Radiology interpretation (CXR, AXR)</li>
+          <li>Radiology interpretation (X-ray, CT, MRI)</li>
           <li>Urinalysis &amp; cultures</li>
-          <li>Clinical scoring systems (Alvarado, Wells)</li>
+          <li>Clinical scoring systems (Alvarado, GCS)</li>
         </ul>
       </div>
 
@@ -534,7 +541,6 @@
           <li>Patient communication &amp; counselling</li>
           <li>Multidisciplinary team collaboration</li>
           <li>Medical documentation &amp; record keeping</li>
-          <li>Clinical handover (SBAR)</li>
           <li>Medical ethics &amp; professionalism</li>
         </ul>
       </div>
@@ -545,9 +551,8 @@
         <ul class="skill-list">
           <li>Medical literature review</li>
           <li>Clinical case presentations</li>
-          <li>Critical appraisal of evidence</li>
-          <li>Teaching &amp; peer education</li>
-          <li>Continuous professional development</li>
+          <li>Data collection &amp; analysis</li>
+          <li>Basic research methodology</li>
         </ul>
       </div>
 
@@ -564,6 +569,24 @@
           Whether you're a patient, colleague, or institution looking to connect — I'd be glad to hear from you. Fill in the form or reach out directly via the details below.
         </p>
         <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div class="contact-text">
+            <strong>Phone / WhatsApp</strong>
+            +92 3363996215
+          </div>
+        </div>
+         <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-text">
+            <strong>Email</strong>
+            musman6734@gmail.com
+          </div>
+        </div>
+          
+        </div>
+        </div>
+    
+       <div class="contact-item">
           <div class="contact-icon">📍</div>
           <div class="contact-text">
             <strong>Location</strong>
@@ -585,7 +608,6 @@
           </div>
         </div>
       </div>
-
       <form class="contact-form" onsubmit="handleSubmit(event)">
         <div class="form-row">
           <div class="form-group">
@@ -619,7 +641,7 @@
 
   <!-- FOOTER -->
   <footer>
-    <p>© 2024 Dr Muhammad Usman. All rights reserved.</p>
+    <p>© 2026 Dr Muhammad Usman. All rights reserved.</p>
     <div class="footer-brand">Dr. Usman — General Medical Practitioner</div>
   </footer>
 
